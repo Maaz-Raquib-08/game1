@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="screen-orientation" content="landscape" />
+    <title>DODGE & COLLECT - Retro Arcade Game</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+      /* Force landscape orientation on mobile */
+      @media screen and (max-width: 768px) and (orientation: portrait) {
+        html, body {
+          transform: rotate(90deg);
+          transform-origin: center;
+          width: 100vh;
+          height: 100vw;
+          position: fixed;
+          top: 0;
+          left: 0;
+          overflow: hidden;
+        }
+        
+        #root {
+          width: 100vh;
+          height: 100vw;
+          transform: rotate(-90deg);
+          transform-origin: center;
+        }
+      }
+      
+      /* Landscape orientation message */
+      .landscape-prompt {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        color: white;
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        font-family: 'Press Start 2P', monospace;
+        text-align: center;
+        padding: 20px;
+      }
+      
+      @media screen and (max-width: 768px) and (orientation: portrait) {
+        .landscape-prompt {
+          display: flex;
+        }
+      }
+      
+      .rotate-icon {
+        font-size: 3rem;
+        animation: rotate 2s infinite;
+        margin: 20px 0;
+      }
+      
+      @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Landscape orientation prompt -->
+    <div class="landscape-prompt">
+      <div class="rotate-icon">📱</div>
+      <h2 style="font-size: 1.2rem; color: #fbbf24; margin-bottom: 1rem;">ROTATE YOUR DEVICE</h2>
+      <p style="font-size: 0.8rem; line-height: 1.5; color: #ccc;">
+        Please rotate your device to landscape mode<br>
+        for the best gaming experience
+      </p>
+    </div>
+    
+    <div id="root"></div>
+
+    <script type="module" src="/client/App.tsx"></script>
+    
+    <script>
+      // Lock orientation to landscape when possible
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(() => {
+          // Orientation lock failed, that's okay
+        });
+      }
+      
+      // Alternative method for older browsers
+      if (screen.lockOrientation) {
+        screen.lockOrientation('landscape');
+      } else if (screen.mozLockOrientation) {
+        screen.mozLockOrientation('landscape');
+      } else if (screen.msLockOrientation) {
+        screen.msLockOrientation('landscape');
+      }
+    </script>
+  </body>
+</html>
